@@ -20,23 +20,8 @@ Serverinhaber können sich auf der Website mit Discord anmelden und die
 Einstellung umschalten. Die Website prüft über Discord, dass der angemeldete
 Nutzer tatsächlich Inhaber des Servers ist. Ein Eintrag in der
 `servers`-Collection gilt als Nachweis, dass der Bot auf dem Server aktiv ist.
-
-Bei einer Einstellungsänderung sendet die Website einen `POST` an
-`BOT_WEBHOOK_URL` mit dem Header
-`Authorization: Bearer <BOT_WEBHOOK_SECRET>` und diesem JSON-Body:
-
-```json
-{
-  "eventId": "eindeutige-event-id",
-  "type": "server.settings.updated",
-  "guildId": "2347247625478",
-  "colorsEnabled": true
-}
-```
-
-Der Bot sollte die Nachricht als idempotenten aktuellen Zustand behandeln und
-mit einem erfolgreichen HTTP-Status bestätigen. Der Bot muss Änderungen, die
-er bereits über diesen Webhook erhalten hat, nicht per API zurückschreiben.
+Bei jeder Ausführung von `/create` fragt der Bot die aktuelle Einstellung
+direkt über die API ab; Änderungen müssen nicht an den Bot gepusht werden.
 
 ## Serverübersicht
 

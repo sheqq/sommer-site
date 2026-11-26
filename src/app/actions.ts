@@ -7,7 +7,6 @@ import {
   getDiscordAccessToken,
   getOwnedDiscordGuildIds,
 } from "@/lib/discord";
-import { BotWebhookDeliveryError } from "@/lib/bot-webhook";
 import { getServer, replaceServer } from "@/lib/servers";
 
 export type ColorsToggleResult = {
@@ -56,16 +55,9 @@ export async function setServerColorsEnabled(
   } catch (error) {
     console.error("Failed to update server color settings:", error);
 
-    if (error instanceof BotWebhookDeliveryError) {
-      return {
-        ok: false,
-        message:
-          "Einstellung gespeichert, aber der Bot wurde nicht benachrichtigt. Bitte erneut versuchen.",
-      };
-    }
     return {
       ok: false,
-      message: "Die Serverrechte konnten nicht geprüft werden. Bitte erneut versuchen.",
+      message: "Die Servereinstellung konnte nicht aktualisiert werden. Bitte erneut versuchen.",
     };
   }
 }

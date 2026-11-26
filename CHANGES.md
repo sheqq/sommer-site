@@ -6,6 +6,12 @@ the app.
 
 ## API
 
+### Unreleased
+
+- Servereinstellungsänderungen lösen keinen Bot-Webhook mehr aus.
+- Guild-Updates können nicht mehr wegen einer fehlgeschlagenen Benachrichtigung
+  mit HTTP 502 fehlschlagen.
+
 ### 0.0.3 — 2026-11-19
 
 - Servereinstellungsänderungen werden an den Bot-Webhook gesendet.
@@ -23,6 +29,10 @@ the app.
   creating a colored Discord role.
 
 ## App
+
+### Unreleased
+
+- Die Website benötigt keine Bot-Webhook-Konfiguration mehr.
 
 ### 0.0.3 — 2026-11-19
 

@@ -1,5 +1,4 @@
 import type { Guild } from "@/lib/api";
-import { notifyBotOfServerSettings } from "@/lib/bot-webhook";
 import { getServersCollection, type ServerDocument } from "@/lib/mongodb";
 
 export async function getServer(
@@ -37,7 +36,6 @@ export async function replaceServer(
     return false;
   }
 
-  await notifyBotOfServerSettings(server);
   return true;
 }
 
