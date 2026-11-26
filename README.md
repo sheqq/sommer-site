@@ -44,8 +44,10 @@ Vor dem Erstellen einer farbigen Discord-Rolle muss der Bot
 `GET /api/v1/guild/{guildId}` aufrufen und die Rolle nur anlegen, wenn
 `colorsEnabled` den Wert `true` hat.
 
-Serverdaten enthalten `guildId`, `name`, `iconUrl` (HTTPS-URL oder `null`) und
-`colorsEnabled`. Beispiel für `POST /api/v1/guild`:
+Serverdaten enthalten `guildId`, `name`, `iconUrl` (HTTPS-URL oder `null`),
+`colorsEnabled`, `maxColorRoles` und `createAllowedRoleIds`. Das Standardlimit
+für Farbrollen beträgt 100; die IDs erlaubter Rollen sind standardmäßig leer.
+Beispiel für `POST /api/v1/guild`:
 
 ```json
 {

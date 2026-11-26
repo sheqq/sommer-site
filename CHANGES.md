@@ -11,6 +11,9 @@ the app.
 - Servereinstellungsänderungen lösen keinen Bot-Webhook mehr aus.
 - Guild-Updates können nicht mehr wegen einer fehlgeschlagenen Benachrichtigung
   mit HTTP 502 fehlschlagen.
+- Guild-Einstellungen speichern jetzt das Farbrollenlimit und die für
+  `/farbrolle-erstellen`
+  freigeschalteten Rollen-IDs.
 
 ### 0.0.3 — 2026-11-19
 

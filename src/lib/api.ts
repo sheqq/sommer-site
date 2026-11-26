@@ -2,6 +2,17 @@ import type { Guild, Level } from "@/generated/api";
 
 export type { Guild, Level };
 
+const DEFAULT_MAX_COLOR_ROLES = 100;
+const MAX_COLOR_ROLES = 250;
+
+function isRoleIdList(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) &&
+    value.every((roleId) => typeof roleId === "string" && roleId.length > 0) &&
+    new Set(value).size === value.length
+  );
+}
+
 export function isAuthorized(request: Request): boolean {
   const expectedKey = process.env.API_KEY;
   return Boolean(expectedKey && request.headers.get("X-API-Key") === expectedKey);
@@ -58,9 +69,22 @@ export async function readGuild(request: Request): Promise<Guild | null> {
     const colorsEnabled =
       "colorsEnabled" in body ? body.colorsEnabled : undefined;
     const iconUrl = "iconUrl" in body ? body.iconUrl : null;
+    const maxColorRoles =
+      "maxColorRoles" in body ? body.maxColorRoles : DEFAULT_MAX_COLOR_ROLES;
+    const createAllowedRoleIds =
+      "createAllowedRoleIds" in body ? body.createAllowedRoleIds : [];
     if (
       colorsEnabled !== undefined &&
       typeof colorsEnabled !== "boolean"
+    ) {
+      return null;
+    }
+    if (
+      typeof maxColorRoles !== "number" ||
+      !Number.isInteger(maxColorRoles) ||
+      maxColorRoles < 1 ||
+      maxColorRoles > MAX_COLOR_ROLES ||
+      !isRoleIdList(createAllowedRoleIds)
     ) {
       return null;
     }
@@ -82,6 +106,8 @@ export async function readGuild(request: Request): Promise<Guild | null> {
       name: body.name.trim(),
       iconUrl,
       colorsEnabled: colorsEnabled === true,
+      maxColorRoles,
+      createAllowedRoleIds,
     };
   } catch {
     return null;

@@ -20,8 +20,23 @@ Serverinhaber können sich auf der Website mit Discord anmelden und die
 Einstellung umschalten. Die Website prüft über Discord, dass der angemeldete
 Nutzer tatsächlich Inhaber des Servers ist. Ein Eintrag in der
 `servers`-Collection gilt als Nachweis, dass der Bot auf dem Server aktiv ist.
-Bei jeder Ausführung von `/create` fragt der Bot die aktuelle Einstellung
+Bei jeder Ausführung von `/farbrolle-erstellen` fragt der Bot die aktuelle Einstellung
 direkt über die API ab; Änderungen müssen nicht an den Bot gepusht werden.
+Geben mehrere Nutzer dieselbe HEX-Farbe an, wird dieselbe Discord-Rolle
+wiederverwendet und keinem Nutzer eine zusätzliche Farbrolle erstellt.
+
+Administratoren konfigurieren die maximale Zahl unterschiedlicher Farbrollen
+mit `/farbrollen obergrenze anzahl`. Der Standardwert ist 100, zulässig sind
+1 bis 250. Eine niedrigere Obergrenze löscht bestehende Rollen nicht; solange
+der Bestand das Limit erreicht, werden keine neuen Farbrollen erstellt.
+
+Mit `/farbrollen-rechte hinzufuegen rolle`, `/farbrollen-rechte entfernen rolle`
+und `/farbrollen-rechte anzeigen` verwalten Administratoren die Rollen, deren
+Mitglieder `/farbrolle-erstellen` verwenden dürfen. Administratoren behalten
+immer Zugriff. Wenn keine Rollen freigeschaltet sind, ist `/farbrolle-erstellen`
+Administratoren vorbehalten.
+Das Limit und die erlaubten Rollen-IDs werden zusammen mit den Guild-Einstellungen
+in der `servers`-Collection gespeichert.
 
 ## Serverübersicht
 

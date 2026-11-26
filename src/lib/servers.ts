@@ -45,5 +45,7 @@ function toGuild(server: ServerDocument): Guild {
     name: server.name || server.guildId,
     iconUrl: server.iconUrl ?? null,
     colorsEnabled: server.colorsEnabled ?? false,
+    maxColorRoles: server.maxColorRoles ?? 100,
+    createAllowedRoleIds: server.createAllowedRoleIds ?? [],
   };
 }
