@@ -6,9 +6,12 @@ separat in `docs/api/sommer-facade.yaml`.
 
 ## Level und XP
 
-Der Bot verwaltet XP und Levelstände pro Mitglied und Server. Er übermittelt
-diese Werte an die Anwendung; die API speichert sie, berechnet aber selbst
-keine Level.
+Der Bot verwaltet XP und Levelstände pro Mitglied und Server. Ein Mitglied
+startet auf Level 1 mit 0 XP. Für den nächsten Levelaufstieg werden jeweils
+`aktuelles Level * 100` XP benötigt; beim Aufstieg wird der XP-Fortschritt auf 0
+zurückgesetzt. Der Bot vergibt 10 XP pro Servermitglied höchstens einmal pro
+Minute. `/levelstand` zeigt den Fortschritt, `/rangliste` die Server-Topliste.
+Die Anwendung speichert die Werte, berechnet aber selbst keine Level.
 
 Mit `/levelrolle hinzufuegen rolle level` werden Rollen definiert, die beim
 Erreichen des angegebenen Levels vergeben werden. `/levelrolle entfernen` und

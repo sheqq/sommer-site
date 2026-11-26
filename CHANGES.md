@@ -17,6 +17,8 @@ the app.
 - Guild-Einstellungen speichern Levelrollen, Selbstrollen-Nachrichten,
   Willkommenskanal und Verwaltungsrollen für den Bot.
 - Willkommensnachrichten können jetzt optional eine HTTPS-Bild-URL enthalten.
+- Leveldaten speichern aktuellen Level-XP-Fortschritt; Levelaufstiege benötigen
+  `Level * 100` XP und setzen den Fortschritt auf 0 zurück.
 
 ### 0.0.3 — 2026-11-19
 

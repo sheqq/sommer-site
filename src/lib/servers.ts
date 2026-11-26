@@ -53,5 +53,6 @@ function toGuild(server: ServerDocument): Guild {
     welcomeChannelId: server.welcomeChannelId ?? null,
     welcomeMessage: server.welcomeMessage ?? null,
     welcomeImageUrl: server.welcomeImageUrl ?? null,
+    spamProtection: server.spamProtection ?? null,
   };
 }

@@ -61,7 +61,9 @@ Beispiel für `POST /api/v1/guild`:
 }
 ```
 
-Ein Level besteht aus `guildId`, `userId` und `xp` sowie optional `level`.
+Ein Level besteht aus `guildId`, `userId`, aktuellem XP-Fortschritt `xp` und
+`level`. Der Aufstieg erfordert `level * 100` XP; danach beginnt `xp` wieder
+bei 0.
 Beispiel für `POST`:
 
 ```json

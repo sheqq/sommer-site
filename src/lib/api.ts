@@ -76,6 +76,39 @@ function isSelfRolePanelList(
   });
 }
 
+type SpamProtection = {
+  messagesPerMinute: number;
+  muteRoleId: string | null;
+  muteRoleName: string;
+  mutedMemberIds: string[];
+};
+
+function isSpamProtection(value: unknown): value is SpamProtection | null {
+  if (value === null) return true;
+  if (typeof value !== "object" || value === null) return false;
+  if (
+    !("messagesPerMinute" in value) ||
+    typeof value.messagesPerMinute !== "number" ||
+    !Number.isInteger(value.messagesPerMinute) ||
+    value.messagesPerMinute < 1 ||
+    value.messagesPerMinute > 120 ||
+    !("muteRoleId" in value) ||
+    (value.muteRoleId !== null &&
+      (typeof value.muteRoleId !== "string" || value.muteRoleId.length === 0)) ||
+    !("muteRoleName" in value) ||
+    typeof value.muteRoleName !== "string" ||
+    value.muteRoleName.trim().length === 0 ||
+    value.muteRoleName.length > 100 ||
+    !("mutedMemberIds" in value) ||
+    !Array.isArray(value.mutedMemberIds) ||
+    value.mutedMemberIds.length > 10000 ||
+    !isRoleIdList(value.mutedMemberIds)
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export function isAuthorized(request: Request): boolean {
   const expectedKey = process.env.API_KEY;
   return Boolean(expectedKey && request.headers.get("X-API-Key") === expectedKey);
@@ -93,13 +126,20 @@ export async function readLevel(request: Request): Promise<Level | null> {
       typeof body.guildId !== "string" ||
       typeof body.userId !== "string" ||
       typeof body.xp !== "number" ||
-      !Number.isInteger(body.xp)
+      !Number.isInteger(body.xp) ||
+      body.xp < 0
     ) {
       return null;
     }
 
     const level = "level" in body ? body.level : undefined;
-    if (level !== undefined && (typeof level !== "number" || !Number.isInteger(level))) {
+    if (
+      level !== undefined &&
+      (typeof level !== "number" || !Number.isInteger(level) || level < 1)
+    ) {
+      return null;
+    }
+    if (typeof level === "number" && body.xp >= level * 100) {
       return null;
     }
 
@@ -145,6 +185,8 @@ export async function readGuild(request: Request): Promise<Guild | null> {
     const welcomeMessage = "welcomeMessage" in body ? body.welcomeMessage : null;
     const welcomeImageUrl =
       "welcomeImageUrl" in body ? body.welcomeImageUrl : null;
+    const spamProtection =
+      "spamProtection" in body ? body.spamProtection : null;
     if (
       colorsEnabled !== undefined &&
       typeof colorsEnabled !== "boolean"
@@ -169,7 +211,8 @@ export async function readGuild(request: Request): Promise<Guild | null> {
       (welcomeImageUrl !== null &&
         (typeof welcomeImageUrl !== "string" ||
           welcomeImageUrl.length > 1000 ||
-          welcomeChannelId === null))
+          welcomeChannelId === null)) ||
+      !isSpamProtection(spamProtection)
     ) {
       return null;
     }
@@ -208,6 +251,7 @@ export async function readGuild(request: Request): Promise<Guild | null> {
       welcomeChannelId,
       welcomeMessage,
       welcomeImageUrl,
+      spamProtection,
     };
   } catch {
     return null;
