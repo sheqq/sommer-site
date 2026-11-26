@@ -10,6 +10,27 @@ Der Bot verwaltet XP und Levelstände pro Mitglied und Server. Er übermittelt
 diese Werte an die Anwendung; die API speichert sie, berechnet aber selbst
 keine Level.
 
+Mit `/levelrolle hinzufuegen rolle level` werden Rollen definiert, die beim
+Erreichen des angegebenen Levels vergeben werden. `/levelrolle entfernen` und
+`/levelrolle anzeigen` verwalten die Zuordnungen.
+
+## Selbstrollen und Willkommen
+
+`/selbstrollen-nachricht` veröffentlicht in einem Textkanal eine Auswahl mit bis
+zu 20 Rollen. Mitglieder können eine Auswahl anklicken, um die jeweilige Rolle
+hinzuzufügen oder zu entfernen.
+
+Mit `/willkommen setzen kanal nachricht bild` wird eine Willkommensnachricht
+für neue Mitglieder festgelegt. `bild` ist eine optionale HTTPS-Bild-URL.
+Unterstützte Platzhalter sind `{user}`, `{username}`, `{server}` und
+`{memberCount}`; `/willkommen deaktivieren` schaltet sie aus.
+
+Administratoren verwalten mit `/verwaltung-rechte hinzufuegen rolle`,
+`/verwaltung-rechte entfernen rolle` und `/verwaltung-rechte anzeigen` die
+Rollen, die diese Funktionen konfigurieren dürfen. Administratoren haben immer
+Zugriff. Ohne freigeschaltete Rollen sind die Funktionen Administratoren
+vorbehalten.
+
 ## Farbige Rollen
 
 Farbrollen sind serverabhängig. Bevor der Bot eine Farbrolle erstellt, ruft er
@@ -36,7 +57,8 @@ Mitglieder `/farbrolle-erstellen` verwenden dürfen. Administratoren behalten
 immer Zugriff. Wenn keine Rollen freigeschaltet sind, ist `/farbrolle-erstellen`
 Administratoren vorbehalten.
 Das Limit und die erlaubten Rollen-IDs werden zusammen mit den Guild-Einstellungen
-in der `servers`-Collection gespeichert.
+in der `servers`-Collection gespeichert. Levelrollen, Selbstrollen-Nachrichten,
+Willkommenskanal und Verwaltungsrollen werden ebenfalls dort gespeichert.
 
 ## Serverübersicht
 

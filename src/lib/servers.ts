@@ -47,5 +47,11 @@ function toGuild(server: ServerDocument): Guild {
     colorsEnabled: server.colorsEnabled ?? false,
     maxColorRoles: server.maxColorRoles ?? 100,
     createAllowedRoleIds: server.createAllowedRoleIds ?? [],
+    managementRoleIds: server.managementRoleIds ?? [],
+    levelRoles: server.levelRoles ?? [],
+    selfRolePanels: server.selfRolePanels ?? [],
+    welcomeChannelId: server.welcomeChannelId ?? null,
+    welcomeMessage: server.welcomeMessage ?? null,
+    welcomeImageUrl: server.welcomeImageUrl ?? null,
   };
 }

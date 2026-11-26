@@ -14,6 +14,9 @@ the app.
 - Guild-Einstellungen speichern jetzt das Farbrollenlimit und die für
   `/farbrolle-erstellen`
   freigeschalteten Rollen-IDs.
+- Guild-Einstellungen speichern Levelrollen, Selbstrollen-Nachrichten,
+  Willkommenskanal und Verwaltungsrollen für den Bot.
+- Willkommensnachrichten können jetzt optional eine HTTPS-Bild-URL enthalten.
 
 ### 0.0.3 — 2026-11-19
 

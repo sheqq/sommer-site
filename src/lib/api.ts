@@ -13,6 +13,69 @@ function isRoleIdList(value: unknown): value is string[] {
   );
 }
 
+function isLevelRoleList(
+  value: unknown,
+): value is Array<{ level: number; roleId: string }> {
+  if (!Array.isArray(value) || value.length > 100) {
+    return false;
+  }
+
+  const roleIds = new Set<string>();
+  return value.every((entry) => {
+    if (
+      typeof entry !== "object" ||
+      entry === null ||
+      !("level" in entry) ||
+      typeof entry.level !== "number" ||
+      !Number.isInteger(entry.level) ||
+      entry.level < 1 ||
+      entry.level > 1000 ||
+      !("roleId" in entry) ||
+      typeof entry.roleId !== "string" ||
+      entry.roleId.length === 0 ||
+      roleIds.has(entry.roleId)
+    ) {
+      return false;
+    }
+
+    roleIds.add(entry.roleId);
+    return true;
+  });
+}
+
+function isSelfRolePanelList(
+  value: unknown,
+): value is Array<{ channelId: string; messageId: string; roleIds: string[] }> {
+  if (!Array.isArray(value) || value.length > 100) {
+    return false;
+  }
+
+  const messageIds = new Set<string>();
+  return value.every((entry) => {
+    if (
+      typeof entry !== "object" ||
+      entry === null ||
+      !("channelId" in entry) ||
+      typeof entry.channelId !== "string" ||
+      entry.channelId.length === 0 ||
+      !("messageId" in entry) ||
+      typeof entry.messageId !== "string" ||
+      entry.messageId.length === 0 ||
+      messageIds.has(entry.messageId) ||
+      !("roleIds" in entry) ||
+      !Array.isArray(entry.roleIds) ||
+      entry.roleIds.length < 1 ||
+      entry.roleIds.length > 20 ||
+      !isRoleIdList(entry.roleIds)
+    ) {
+      return false;
+    }
+
+    messageIds.add(entry.messageId);
+    return true;
+  });
+}
+
 export function isAuthorized(request: Request): boolean {
   const expectedKey = process.env.API_KEY;
   return Boolean(expectedKey && request.headers.get("X-API-Key") === expectedKey);
@@ -73,6 +136,15 @@ export async function readGuild(request: Request): Promise<Guild | null> {
       "maxColorRoles" in body ? body.maxColorRoles : DEFAULT_MAX_COLOR_ROLES;
     const createAllowedRoleIds =
       "createAllowedRoleIds" in body ? body.createAllowedRoleIds : [];
+    const managementRoleIds =
+      "managementRoleIds" in body ? body.managementRoleIds : [];
+    const levelRoles = "levelRoles" in body ? body.levelRoles : [];
+    const selfRolePanels = "selfRolePanels" in body ? body.selfRolePanels : [];
+    const welcomeChannelId =
+      "welcomeChannelId" in body ? body.welcomeChannelId : null;
+    const welcomeMessage = "welcomeMessage" in body ? body.welcomeMessage : null;
+    const welcomeImageUrl =
+      "welcomeImageUrl" in body ? body.welcomeImageUrl : null;
     if (
       colorsEnabled !== undefined &&
       typeof colorsEnabled !== "boolean"
@@ -84,7 +156,20 @@ export async function readGuild(request: Request): Promise<Guild | null> {
       !Number.isInteger(maxColorRoles) ||
       maxColorRoles < 1 ||
       maxColorRoles > MAX_COLOR_ROLES ||
-      !isRoleIdList(createAllowedRoleIds)
+      !isRoleIdList(createAllowedRoleIds) ||
+      !isRoleIdList(managementRoleIds) ||
+      managementRoleIds.length > 25 ||
+      !isLevelRoleList(levelRoles) ||
+      !isSelfRolePanelList(selfRolePanels) ||
+      (welcomeChannelId !== null &&
+        (typeof welcomeChannelId !== "string" || welcomeChannelId.length === 0)) ||
+      (welcomeMessage !== null &&
+        (typeof welcomeMessage !== "string" || welcomeMessage.length > 1800)) ||
+      ((welcomeChannelId === null) !== (welcomeMessage === null)) ||
+      (welcomeImageUrl !== null &&
+        (typeof welcomeImageUrl !== "string" ||
+          welcomeImageUrl.length > 1000 ||
+          welcomeChannelId === null))
     ) {
       return null;
     }
@@ -100,6 +185,15 @@ export async function readGuild(request: Request): Promise<Guild | null> {
         return null;
       }
     }
+    if (typeof welcomeImageUrl === "string") {
+      try {
+        if (new URL(welcomeImageUrl).protocol !== "https:") {
+          return null;
+        }
+      } catch {
+        return null;
+      }
+    }
 
     return {
       guildId: body.guildId,
@@ -108,6 +202,12 @@ export async function readGuild(request: Request): Promise<Guild | null> {
       colorsEnabled: colorsEnabled === true,
       maxColorRoles,
       createAllowedRoleIds,
+      managementRoleIds,
+      levelRoles,
+      selfRolePanels,
+      welcomeChannelId,
+      welcomeMessage,
+      welcomeImageUrl,
     };
   } catch {
     return null;
